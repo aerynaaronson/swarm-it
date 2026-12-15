@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SWARM IT: a rage-prompting simulator</title>
+  <meta name="description" content="You are a rich, famous streamer who has never written code. Rage prompt swarms of AI agents into making your dream game, learn spells from lab engineers, and keep raising your spend limit. Your game will never be perfect.">
+  <meta name="theme-color" content="#19152e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SWARM IT: a rage-prompting simulator">
+  <meta property="og:description" content="Rage prompt your way to the perfect vibe-coded game. The bill is the score. The engineers are watching. The game is never perfect.">
+  <meta property="og:url" content="https://aerynaaronson.github.io/swarm-it/">
+  <meta property="og:image" content="https://aerynaaronson.github.io/swarm-it/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SWARM IT, a rage-prompting simulator: a SPELLS.txt notepad and an AI usage receipt for $231,480.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://aerynaaronson.github.io/swarm-it/social-card.png">
+  <meta name="twitter:image:alt" content="SWARM IT, a rage-prompting simulator: a SPELLS.txt notepad and an AI usage receipt for $231,480.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <header id="top">
+      <div class="live" title="You are always live."><span class="dot"></span>LIVE</div>
+      <div class="stream-title">
+        <span id="streamTitle">Day 1 of vibe coding</span>
+      </div>
+      <div class="topstat viewers" data-tip="viewers">
+        <span class="k">Viewers</span><b id="viewers">0</b>
+      </div>
+      <div class="topstat hype" data-tip="hype">
+        <span class="k">Hype</span>
+        <span class="meter"><i id="hypeBar"></i></span>
+        <b id="hypeVal">×1.0</b>
+      </div>
+      <div class="topstat clout" data-tip="clout">
+        <span class="k">Clout</span><b id="clout">0</b><small id="cloutPs">+0/s</small>
+      </div>
+      <div class="topstat budget" id="budgetChip" data-tip="budget">
+        <span class="k">Spend limit</span>
+        <span class="bmeter"><i id="budgetBar"></i><s class="promo-mark" title="Use this much to raise the limit next game"></s></span>
+        <b id="budgetVal">$0.00</b><small id="budgetOf">of $10,000</small>
+      </div>
+      <nav class="menu" aria-label="Menus">
+        <button type="button" data-open="share" class="share-btn">Share</button>
+        <button type="button" data-open="aura" id="auraBtn">Aura <b id="auraCount">0</b></button>
+        <button type="button" data-open="achievements">Achievements <b id="achCount">0</b></button>
+        <button type="button" data-open="records">Records</button>
+        <button type="button" data-open="settings">Settings</button>
+        <button type="button" data-open="help" class="icon" aria-label="How to play">?</button>
+        <button type="button" id="muteBtn" class="icon" aria-label="Turn sound off">🔊</button>
+      </nav>
+    </header>
+
+    <aside id="shop" aria-label="Shop">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" class="tab on" data-tab="agents">Agents</button>
+        <button type="button" role="tab" class="tab" data-tab="hardware">Hardware</button>
+        <button type="button" role="tab" class="tab" data-tab="upgrades">Upgrades <b id="upCount"></b></button>
+        <button type="button" role="tab" class="tab" data-tab="programs">Programs <b id="progCount"></b></button>
+      </div>
+      <div class="qty" id="qty" aria-label="How many to buy">
+        <span>Buy</span>
+        <button type="button" data-q="1" class="on">1</button>
+        <button type="button" data-q="10">10</button>
+        <button type="button" data-q="25">25</button>
+        <button type="button" data-q="max">Max</button>
+      </div>
+      <div class="pane on" id="pane-agents"><ol class="items" id="agentList"></ol></div>
+      <div class="pane" id="pane-hardware">
+        <p class="pane-note" id="capNote"></p>
+        <ol class="items" id="hwList"></ol>
+      </div>
+      <div class="pane" id="pane-upgrades">
+        <p class="pane-note" id="upNote">Upgrades show up as you play. Hover one to see what it does.</p>
+        <div class="shelf" id="upShelf"></div>
+        <h3 class="owned-h">Owned</h3>
+        <div class="shelf owned" id="upOwned"></div>
+      </div>
+      <div class="pane" id="pane-programs">
+        <button type="button" class="tree-btn" data-open="tree">Open the tech tree</button>
+        <p class="pane-note">Programs your agents can use. Each one only runs if one of your models has the skill it needs. Hover a model to see its skills.</p>
+        <ol class="items" id="progList"></ol>
+        <p class="pane-note" id="progNote"></p>
+      </div>
+    </aside>
+
+    <main id="stage">
+      <div id="alert" class="alert" aria-live="polite"><b></b><span></span></div>
+
+      <section id="billCard" class="receipt" aria-label="Your AI bill">
+        <div class="paper">
+          <div class="paper-head">
+            <span>AI usage statement</span>
+            <span id="billDay">Day 1</span>
+          </div>
+          <div class="paper-sub" id="careerLine" data-tip="budget">Arc 0: Trying this vibe coding thing</div>
+          <div class="stamp" id="stamp" aria-hidden="true">LIMIT REACHED</div>
+          <ol id="receiptLines" class="lines"></ol>
+          <div class="cut"></div>
+          <div class="row"><span>Tokens burned</span><b id="tokens">0</b></div>
+          <div class="row sub"><span>Burning now</span><span><b id="tps">0</b> tokens/s</span></div>
+          <div class="total">
+            <span>Total due</span>
+            <b id="bill">$0.00</b>
+          </div>
+          <div class="row sub"><span>Spending <b id="dps">$0.00</b>/s</span><span>This game: <b id="billRun">$0.00</b></span></div>
+        </div>
+      </section>
+
+      <section id="rig" aria-label="Prompt and PC">
+        <button type="button" id="prompt" class="prompt">
+          <span class="yell" id="promptYell">YELL A PROMPT</span>
+          <span class="said" id="lastPrompt">Space bar works too</span>
+        </button>
+        <div class="pc" data-tip="pc">
+          <div class="pc-row"><span id="pcName">Your PC</span><b id="heatVal">0%</b></div>
+          <div class="gauge"><i id="heatBar"></i><span class="redline" title="100% = crash"></span></div>
+          <canvas id="wall" width="300" height="54" aria-hidden="true"></canvas>
+          <div class="pc-row small"><span id="loadLine">Load 0 of 10</span><span id="throttle"></span></div>
+          <div class="pc-extra" id="pcExtra" aria-live="polite"></div>
+        </div>
+        <div id="combo" class="combo" aria-live="polite"></div>
+      </section>
+
+      <section id="spells" class="notepad" aria-label="Spells">
+        <div class="np-title"><span>SPELLS.txt - Notepad</span><span class="np-ctl" aria-hidden="true">—&nbsp;&nbsp;▢&nbsp;&nbsp;✕</span></div>
+        <div class="np-menu"><span aria-hidden="true">File</span><span aria-hidden="true">Edit</span><span aria-hidden="true">Format</span><span aria-hidden="true">View</span><span aria-hidden="true">Help</span>
+          <button type="button" id="bookBtn" class="np-book" data-open="spellbook">Spellbook <b id="bookCount"></b></button></div>
+        <div class="np-body">
+          <div class="np-head">SPELLS</div>
+          <div id="spellList" class="np-lines"></div>
+          <div class="np-tail" id="spellTail"></div>
+        </div>
+      </section>
+
+      <section id="game" aria-label="Your game">
+        <div class="game-top">
+          <div class="game-id">
+            <span class="k">Your game</span>
+            <h2 id="gameName">Untitled</h2>
+            <span class="genre" id="genreLine" data-tip="fit"></span>
+            <span class="verdict" id="verdict">Not playtested yet</span>
+          </div>
+          <div class="perf" data-tip="perfection">
+            <span class="k">Perfection</span>
+            <b id="perf">0.00%</b>
+            <span class="note" id="perfNote">A perfect game needs infinite slop</span>
+          </div>
+        </div>
+        <div class="team-row">
+          <div class="fit" data-tip="fit"><span class="k">Team fit</span><b id="fitVal">0%</b></div>
+          <div class="team" id="team"></div>
+        </div>
+        <div class="game-stats">
+          <span data-tip="slop"><span class="k">Slop</span> <b id="slop">0</b></span>
+          <span data-tip="bugs"><span class="k">Bugs</span> <b id="bugs">0</b></span>
+          <span data-tip="git"><span class="k">Last checkpoint</span> <b id="checkpoint">none</b></span>
+          <span data-tip="boss"><span class="k">Boss</span> <b id="boss">nobody</b></span>
+          <button type="button" id="shipBtn" class="ship" data-tip="ship" hidden>Ship v0.9</button>
+          <button type="button" id="scrapBtn" class="scrap">Scrap it</button>
+        </div>
+        <ol id="patchNotes" class="feed" aria-label="Patch notes"></ol>
+      </section>
+
+      <div id="crash" class="crash" role="alert">
+        <b id="crashHead">THERMAL EVENT</b>
+        <span id="crashText">Your PC has left the chat.</span>
+        <span class="crash-sub" id="crashSub"></span>
+      </div>
+    </main>
+
+    <aside id="side" aria-label="Chat and inbox">
+      <section id="chat">
+        <header><span>Stream chat</span><span class="muted" id="chatMode"></span></header>
+        <ol id="chatLog"></ol>
+      </section>
+      <section id="inbox">
+        <header><span>Inbox</span><b id="unread" class="badge"></b></header>
+        <ol id="mailList"></ol>
+      </section>
+    </aside>
+  </div>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="sheet">
+      <header><h2 id="modalTitle"></h2><button type="button" class="x" id="modalClose" aria-label="Close">✕</button></header>
+      <div class="sheet-body" id="modalBody"></div>
+    </div>
+  </div>
+  <div id="tooltip" role="tooltip"></div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <script src="js/util.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/data-models.js"></script>
+  <script src="js/data-spells.js"></script>
+  <script src="js/data-programs.js"></script>
+  <script src="js/data-upgrades.js"></script>
+  <script src="js/data-story.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/share.js"></script>
+  <script src="js/studio.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

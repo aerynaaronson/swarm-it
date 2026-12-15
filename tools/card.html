@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SWARM IT social card</title>
+<!-- Renders the 1200x630 image used for link previews (social-card.png).
+     Open it in a browser at 1200x630 and take a screenshot. -->
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { background: radial-gradient(900px 500px at 78% 40%, #2b2452 0%, #19152e 70%); }
+  .card { position: relative; width: 1200px; height: 630px; }
+  .left { position: absolute; left: 70px; top: 62px; width: 640px; }
+  .live { display: inline-flex; }
+  h1 { font-family: var(--display); font-weight: 400; font-size: 118px; line-height: .95; color: var(--pink); margin: 22px 0 6px; text-shadow: 0 7px 0 var(--pink-deep); }
+  .sub { font-weight: 800; font-size: 30px; color: var(--ink); margin: 0 0 18px; }
+  .body { font-size: 24px; line-height: 1.4; color: var(--mute); margin: 0 0 30px; max-width: 560px; }
+  .np { background: #fff; color: #141414; border-radius: 8px; padding: 12px 16px; font-family: var(--mono); font-size: 19px; line-height: 1.55; width: 560px; box-shadow: 0 14px 34px rgba(0,0,0,.4); }
+  .np-t { font: 13px 'Segoe UI', var(--ui); color: #444; margin: -4px 0 6px; }
+  .np div { display: flex; justify-content: space-between; }
+  .np span { color: #8a8a8a; }
+  .np .act { background: #ffef9a; margin: 0 -6px; padding: 0 6px; }
+  .receipt-img { position: absolute; right: 64px; top: 34px; height: 562px; transform: rotate(3deg); filter: drop-shadow(0 24px 40px rgba(0,0,0,.5)); }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="left">
+    <div class="live"><span class="dot"></span>LIVE</div>
+    <h1>SWARM IT</h1>
+    <p class="sub">a rage-prompting simulator</p>
+    <p class="body">You are rich, famous, and have never written code. Rage prompt swarms of AI agents, learn spells from lab engineers, and keep raising the spend limit. Your game will never be perfect.</p>
+    <div class="np">
+      <div class="np-t">SPELLS.txt - Notepad</div>
+      <div class="act">SWARM IT <span>active 12s</span></div>
+      <div>LET HIM COOK <span>[2]</span></div>
+      <div>A THOUSAND BLENDERS <span>[3]</span></div>
+      <div>MULTI-PC MY PC <span>[4]</span></div>
+    </div>
+  </div>
+  <img class="receipt-img" id="rc" alt="">
+</div>
+<script src="../js/util.js"></script>
+<script src="../js/content.js"></script>
+<script src="../js/data-models.js"></script>
+<script src="../js/data-spells.js"></script>
+<script src="../js/data-programs.js"></script>
+<script src="../js/data-upgrades.js"></script>
+<script src="../js/data-story.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/share.js"></script>
+<script>
+  SW.quiet = true;
+  const s = SW.newState();
+  s.level = 4; s.run = SW.newRun(s, { genre: 'extract' });
+  s.run.name = 'Loot Arena';
+  s.run.bill = 94120;
+  s.run.agents = { auto: 60, yap: 40, clank: 25, over: 18, slop: 12, cook: 8, syn: 5, zerg: 3 };
+  s.run.programs.hyper = true; s.run.programs.blender = true; s.run.programs.mockup = true; s.run.programs.sketch = true;
+  s.run.slop = 4.1e9;
+  s.billTotal = 231480; s.tokensTotal = 29.4e9; s.peakViewers = 81540; s.playtime = 4 * 3600 + 1320;
+  s.stats.spells = 1204; s.stats.spell = { swarm: 412, letcook: 220 }; s.stats.crashes = 17; s.stats.blenderMax = 1300;
+  s.stats.ships = 6; s.scraps = 9;
+  ['overhead', 'roll', 'parry', 'kneel', 'spin', 'thrust', 'block', 'victory', 'taunt', 'lunge', 'death', 'getup'].forEach(function (m) { s.moves[m] = 8; });
+  s.c = SW.compute(s);
+  SW.state = s;
+  document.fonts.load('44px Bungee').then(function () {
+    document.getElementById('rc').src = SW.Share.draw(s, { transparent: true }).toDataURL('image/png');
+    document.body.dataset.ready = '1';
+  });
+</script>
+</body>
+</html>
